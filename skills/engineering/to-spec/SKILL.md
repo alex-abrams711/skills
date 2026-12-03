@@ -16,7 +16,7 @@ The issue tracker and triage label vocabulary should have been provided to you. 
 
 Check with the user that these seams match their expectations.
 
-3. Write the spec using the template below, then publish it to the project issue tracker as a sub-issue of its **effort issue** (the tracker doc's "Effort operations"). Use the effort issue the user gave; otherwise, when the spec comes from a wayfinder map, find it by walking up from the map. With no effort issue, stop before publishing and tell the user to run `/home-skills:effort`. A fix batch (`/home-skills:plan-fix-batch`) keeps its own flow and needs none. Apply the `ready-for-agent` triage label - no need for additional triage. The spec gets no priority and no `project:` label: those live on the effort issue.
+3. Write the spec using the template below, then publish it to the project issue tracker as a sub-issue of its **effort issue** (the tracker doc's "Effort operations"). Use the effort issue the user gave; otherwise, when the spec comes from a wayfinder map, find it by walking up from the map. With no effort issue, stop before publishing and tell the user to run `/home-skills:effort`. Every effort starts with a wayfinder map: when the effort issue has no map below it, stop and tell the user to run `/wayfinder` first. A fix batch (`/home-skills:plan-fix-batch`) keeps its own flow and needs none. Apply the `ready-for-agent` triage label - no need for additional triage. The spec gets no priority and no `project:` label: those live on the effort issue.
 
 <spec-template>
 
