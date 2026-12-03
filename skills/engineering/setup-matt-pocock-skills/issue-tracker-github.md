@@ -38,11 +38,20 @@ Create a GitHub issue.
 
 Read it as in **Read an issue** above.
 
+## Effort operations
+
+Used by `/wayfinder` and `/to-spec`. An **effort** is one piece of work that is managed as one unit. Its root is the **effort issue**: an issue labelled `effort` in `alex-abrams711/NIGEL`, made by `/home-skills:effort`. The effort priority (`p1`, `p2`, `p3`) and the `project:` label are on the effort issue only. The wayfinder map and each spec are sub-issues of the effort issue; their tickets are sub-issues of them. A sub-issue can have its parent in another repo of the same owner.
+
+- **Find the effort of an issue**: walk the parents up to the issue labelled `effort`. Start with `u=repos/<owner>/<repo>/issues/<n>`; each step is `gh api "$u" --jq '"\(.number) \([.labels[].name] | join(",")) \(.parent_issue_url // "")"'`, and the next `u` is the parent URL that it prints (`gh api` takes the full URL). No parent URL before an `effort` label: the issue has no effort.
+- **Make a sub-issue of an effort**: `gh api --method POST repos/alex-abrams711/NIGEL/issues/<effort>/sub_issues -F sub_issue_id=<child-db-id>`, with the database id of the child (`gh api repos/<owner>/<repo>/issues/<n> --jq .id`). The child can be in any repo of the owner.
+- **No effort issue**: make none. Tell the user to run `/home-skills:effort`, and go on with the effort issue that it makes.
+- **Labels**: a map or a spec below an effort issue gets no priority and no `project:` label.
+
 ## Wayfinding operations
 
 Used by `/wayfinder`. The **map** is a single issue with **child** issues as tickets.
 
-- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`.
+- **Map**: a single issue labelled `wayfinder:map`, holding the Notes / Decisions-so-far / Fog body. `gh issue create --label wayfinder:map`, then make it a sub-issue of its effort issue (see **Effort operations**).
 - **Child ticket**: an issue linked to the map as a GitHub sub-issue (see **Make an issue a sub-issue of a parent**). Where sub-issues aren't enabled, add the child to a task list in the map body and put `Part of #<map>` at the top of the child body. Labels: `wayfinder:<type>` (`research`/`prototype`/`grilling`/`task`). Once claimed, the ticket is assigned to the driving dev.
 - **Blocking**: see **Blocking** under Conventions.
 - **Frontier query**: list the map's open children (`gh issue list --state open`, scoped to the map's sub-issues / task list), drop any with an open blocker (see **Count open blockers**, or an open issue in the `Blocked by` line) or an assignee; first in map order wins.
